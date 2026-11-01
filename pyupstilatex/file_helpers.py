@@ -525,6 +525,7 @@ def create_yaml_for_poly(
                 "latex", "UPSTI_Document"
             )
 
+            metadata_keys_if_defined = ("sur_titre", "sous_titre")
             useful_metadata_keys = [
                 "thematiques",
                 "titre",
@@ -534,6 +535,7 @@ def create_yaml_for_poly(
                 "filiere",
                 "programme",
                 "auteur",
+                *metadata_keys_if_defined,
             ]
 
             for key in useful_metadata_keys:
@@ -543,7 +545,9 @@ def create_yaml_for_poly(
                 )
                 if status not in ["default", "deducted"]:
                     value = doc_cours.get_metadata_value(key)
-                    if value is not None:
+                    if value is not None and (
+                        key not in metadata_keys_if_defined or value != ""
+                    ):
                         data_poly["metadonnees"][key] = value
 
             # On cherche le logo

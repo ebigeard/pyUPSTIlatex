@@ -424,20 +424,19 @@ class HandlerLatexUPSTIDocument(DocumentLatexVersionHandler):
         Optional[str]
             Le contenu de la commande \\UPSTIlogoPageDeGarde, ou None si non définie.
         """
-        try:
-            content = self.document.content
-            parsed = find_tex_entity(content, "UPSTIlogoPageDeGarde", kind="command")
-
-            # parsed est une liste...
-            if parsed and len(parsed) > 0:
-                first_occurrence = parsed[0]
-                args = first_occurrence.get("args", [])
-                if args and len(args) > 0:
-                    return args[0].get("value")
-
+        parsed = find_tex_entity(
+            self.document.content, "UPSTIlogoPageDeGarde", kind="command"
+        )
+        if not parsed:
             return None
-        except Exception:
+
+        args = parsed[0].get("args", [])
+        required_args = [arg for arg in args if arg.get("required", True)]
+        if not required_args:
             return None
+
+        logo_path = required_args[0].get("value", "").strip()
+        return logo_path or None
 
     def get_metadata_tex_declaration(self) -> str:
         """Génère les déclarations LaTeX des métadonnées pour UPSTI_Document.

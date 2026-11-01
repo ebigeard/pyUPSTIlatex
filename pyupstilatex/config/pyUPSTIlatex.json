@@ -1,6 +1,6 @@
 {
-  "version": "0.5.46",
-  "date": "30/08/2026",
+  "version": "0.5.47",
+  "date": "01/11/2026",
   "description": "Dictionnaires et paramètres pour pyUPSTIlatex",
   "author": "Emmanuel Bigeard",
   "mail": "s2i@bigeard.me",
@@ -1483,7 +1483,7 @@
       "label": "Autres métadonnées",
       "description": "",
       "parametres": {},
-      "ordre": 37
+      "ordre": 38
     },
     "id_unique": {
       "label": "id",
@@ -1659,6 +1659,18 @@
       },
       "ordre": 13
     },
+    "sur_titre": {
+      "label": "Sur-titre",
+      "description": "`sur_titre`:  sur-titre du document (dans le cartouche de la 1ère page)\r\n\r\n\r\n\r\n```\r\n\r\nsur_titre: Mon sur-titre\r\n\r\n```\r\n\r\n\r\n\r\n- **valeurs possibles :** n'importe quelle `str`\r\n\r\n\r\n\r\n- **si absent des métadonnées :** ignoré",
+      "parametres": {
+        "tex_key": "UPSTIsurTitreEnTete",
+        "tex_type": "command_declaration",
+        "accepted_types": [
+          "text"
+        ]
+      },
+      "ordre": 14
+    },
     "sous_titre": {
       "label": "Sous-titre",
       "description": "`sous_titre`:  sous-titre du document (dans le cartouche de la 1ère page)\n\r\n\n\r\n```\n\r\nsous_titre: Mon sous-titre\n\r\n```\n\r\n\n\r\n- **valeurs possibles :** n'importe quelle `str`\n\r\n\n\r\n- **si absent des métadonnées :** ignoré",
@@ -1669,7 +1681,7 @@
           "text"
         ]
       },
-      "ordre": 14
+      "ordre": 15
     },
     "en_tete_principal_custom": {
       "label": "En-tête principal (custom)",
@@ -1681,7 +1693,7 @@
           "text"
         ]
       },
-      "ordre": 15
+      "ordre": 16
     },
     "titre_activite": {
       "label": "Titre de l'activité",
@@ -1693,7 +1705,7 @@
           "text"
         ]
       },
-      "ordre": 16
+      "ordre": 17
     },
     "pre_titre_activite": {
       "label": "Pré-titre de l'activité",
@@ -1705,7 +1717,7 @@
           "text"
         ]
       },
-      "ordre": 17
+      "ordre": 18
     },
     "message": {
       "label": "Message (en-tête)",
@@ -1717,7 +1729,7 @@
           "text"
         ]
       },
-      "ordre": 18
+      "ordre": 19
     },
     "duree": {
       "label": "Durée",
@@ -1729,7 +1741,7 @@
           "text"
         ]
       },
-      "ordre": 19
+      "ordre": 20
     },
     "serie": {
       "label": "Série",
@@ -1741,7 +1753,7 @@
           "text"
         ]
       },
-      "ordre": 20
+      "ordre": 21
     },
     "numero": {
       "label": "Numéro",
@@ -1753,7 +1765,7 @@
           "text"
         ]
       },
-      "ordre": 21
+      "ordre": 22
     },
     "chapitre": {
       "label": "Chapitre",
@@ -1765,7 +1777,7 @@
           "text"
         ]
       },
-      "ordre": 22
+      "ordre": 23
     },
     "is_entrainement_technique": {
       "label": "Entrainement technique",
@@ -1777,7 +1789,7 @@
           "bool"
         ]
       },
-      "ordre": 23
+      "ordre": 24
     },
     "is_transfert_direct": {
       "label": "Transfert du cours",
@@ -1789,7 +1801,7 @@
           "bool"
         ]
       },
-      "ordre": 24
+      "ordre": 25
     },
     "note_bas_1ere_page": {
       "label": "Note de bas de 1ère page",
@@ -1801,7 +1813,7 @@
           "text"
         ]
       },
-      "ordre": 25
+      "ordre": 26
     },
     "is_collegial": {
       "label": "Document collégial",
@@ -1813,7 +1825,7 @@
           "bool"
         ]
       },
-      "ordre": 26
+      "ordre": 27
     },
     "auteur": {
       "label": "Auteur",
@@ -1827,7 +1839,7 @@
         ],
         "tex_command_override": "true"
       },
-      "ordre": 28
+      "ordre": 29
     },
     "sources": {
       "label": "Sources",
@@ -1839,7 +1851,7 @@
           "str"
         ]
       },
-      "ordre": 29
+      "ordre": 30
     },
     "bibliographie": {
       "label": "Bibliographie",
@@ -1851,7 +1863,7 @@
           "list"
         ]
       },
-      "ordre": 30
+      "ordre": 31
     },
     "filiere": {
       "label": "Filière",
@@ -1863,7 +1875,7 @@
           "str"
         ]
       },
-      "ordre": 32
+      "ordre": 33
     },
     "programme": {
       "label": "Programme",
@@ -1877,7 +1889,7 @@
           "text"
         ]
       },
-      "ordre": 33
+      "ordre": 34
     },
     "competences": {
       "label": "Compétences",
@@ -1893,7 +1905,7 @@
           "custom_rule": "competences"
         }
       },
-      "ordre": 34
+      "ordre": 35
     },
     "adapte_pour": {
       "label": "Adapté pour",
@@ -1906,7 +1918,7 @@
           "in": "classe.niveau"
         }
       },
-      "ordre": 35
+      "ordre": 36
     },
     "description": {
       "label": "Description",
@@ -1916,7 +1928,7 @@
           "text"
         ]
       },
-      "ordre": 36
+      "ordre": 37
     },
     "macro_competences_calculees": {
       "label": "Macro-compétences (Calculées)",
@@ -1931,7 +1943,7 @@
           "value_type": "int"
         }
       },
-      "ordre": 38
+      "ordre": 39
     },
     "domaines_calcules": {
       "label": "Domaines (Calculés)",
@@ -1946,7 +1958,7 @@
           "value_type": "int"
         }
       },
-      "ordre": 39
+      "ordre": 40
     },
     "difficulte_calculee": {
       "label": "Difficulté (Calculée)",
@@ -1959,7 +1971,7 @@
           "valeur_max": 100
         }
       },
-      "ordre": 40
+      "ordre": 41
     },
     "hors_programme_calcule": {
       "label": "Hors programme (Calculé)",
@@ -1972,7 +1984,7 @@
           "valeur_max": 100
         }
       },
-      "ordre": 41
+      "ordre": 42
     },
     "macro_competences_forcees": {
       "label": "Macro-compétences (Forcées)",
@@ -1987,7 +1999,7 @@
           "value_type": "int"
         }
       },
-      "ordre": 42
+      "ordre": 43
     },
     "domaines_forces": {
       "label": "Domaines (Forcés)",
@@ -2002,7 +2014,7 @@
           "value_type": "int"
         }
       },
-      "ordre": 43
+      "ordre": 44
     },
     "difficulte_forcee": {
       "label": "Difficulté (Forcée)",
@@ -2015,7 +2027,7 @@
           "valeur_max": 100
         }
       },
-      "ordre": 44
+      "ordre": 45
     },
     "hors_programme_force": {
       "label": "Hors programme (Forcé)",
@@ -2028,7 +2040,7 @@
           "valeur_max": 100
         }
       },
-      "ordre": 45
+      "ordre": 46
     }
   },
   "competence": {

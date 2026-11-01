@@ -493,6 +493,7 @@ def parse_tex_command(line: str) -> Optional[Dict[str, Any]]:
         Dictionnaire contenant :
         - name : nom de la commande (sans backslash)
         - args : liste de dicts {"value": str, "required": True}
+        - optional_args : liste de dicts {"value": str, "required": False}
         Retourne None si aucune commande trouvée ou ligne commentée.
     """
     stripped = line.lstrip()
@@ -506,11 +507,16 @@ def parse_tex_command(line: str) -> Optional[Dict[str, Any]]:
 
     name = m.group("name")
     args: List[Dict[str, Any]] = []
+    optional_args: List[Dict[str, Any]] = []
 
     pos = m.end()
     while pos < len(stripped):
         if stripped[pos].isspace():
             pos += 1
+            continue
+        if stripped[pos] == "[":
+            value, pos = _extract_bracketed_value(stripped, pos)
+            optional_args.append({"value": value, "required": False})
             continue
         if stripped[pos] == '{':
             val = _extract_braced_value(stripped, pos)
@@ -529,7 +535,10 @@ def parse_tex_command(line: str) -> Optional[Dict[str, Any]]:
         else:
             break
 
-    return {"name": name, "args": args}
+    parsed = {"name": name, "args": args}
+    if optional_args:
+        parsed["optional_args"] = optional_args
+    return parsed
 
 
 def parse_tex_command_declaration(line: str) -> Optional[Dict[str, Any]]:
@@ -727,3 +736,26 @@ def _extract_braced_value(s: str, start: int) -> str:
                 return ''.join(value)
         value.append(ch)
     return ''.join(value)  # si jamais mal équilibré
+
+
+def _extract_bracketed_value(s: str, start: int) -> Tuple[str, int]:
+    """Extrait le contenu d'un argument optionnel entre crochets."""
+    depth = 0
+    brace_depth = 0
+    value = []
+    for i in range(start, len(s)):
+        ch = s[i]
+        if ch == "{":
+            brace_depth += 1
+        elif ch == "}":
+            brace_depth -= 1
+        elif brace_depth == 0 and ch == "[":
+            depth += 1
+            if depth == 1:
+                continue
+        elif brace_depth == 0 and ch == "]":
+            depth -= 1
+            if depth == 0:
+                return "".join(value), i + 1
+        value.append(ch)
+    return "".join(value), len(s)
