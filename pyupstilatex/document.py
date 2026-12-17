@@ -2350,12 +2350,12 @@ class UPSTILatexDocument:
         # Génération de la miniature à partir du PDF
         try:
             # Utiliser PyMuPDF pour extraire la première page du PDF
-            import fitz  # PyMuPDF
+            import pymupdf
             from PIL import Image
 
             if not compilation_options["dry_run"]:
                 # Ouvrir le PDF et extraire la première page
-                pdf_document = fitz.open(pdf_compiled_path)
+                pdf_document = pymupdf.open(pdf_compiled_path)
                 first_page = pdf_document[0]
 
                 # Calculer le zoom pour obtenir la hauteur souhaitée
@@ -2364,7 +2364,7 @@ class UPSTILatexDocument:
                 zoom = hauteur_pixels / page_height
 
                 # Convertir la page en image avec le zoom calculé
-                mat = fitz.Matrix(zoom, zoom)
+                mat = pymupdf.Matrix(zoom, zoom)
                 pix = first_page.get_pixmap(matrix=mat)
 
                 # Convertir en image PIL
@@ -2389,8 +2389,8 @@ class UPSTILatexDocument:
         except ImportError:
             return None, [
                 [
-                    "PyMuPDF (fitz) n'est pas installé. "
-                    "Installez-le avec: pip install PyMuPDF",
+                    "PyMuPDF (>= 1.24.3) ou Pillow n'est pas installé. "
+                    "Installez-les avec: pip install -U PyMuPDF Pillow",
                     "warning",
                 ]
             ]
